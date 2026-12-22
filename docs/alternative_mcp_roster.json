@@ -2069,6 +2069,48 @@
       "former_repo": [
         "Unsigned-Exe/Godot-MCP-Community-Edition"
       ]
+    },
+    {
+      "name": "godot-antigravity-mcp",
+      "repo": "kmaksuut/godot-antigravity-mcp",
+      "asset_id": 5635,
+      "channel": "assetlib",
+      "assetlib_title": "Godot Antigravity MCP",
+      "assetlib_author": "kmaksuut",
+      "category": "alternative-mcp-server",
+      "assetlib_version": "3.2.1",
+      "assetlib_modify_date": "2026-12-03",
+      "last_analysed": "2026-12-21",
+      "last_analysed_commit": "e0a3c1b",
+      "source_verifiable": true,
+      "debugger": "godot-internal-editor-debugger",
+      "real_dap_client": false,
+      "real_lsp_client": false,
+      "csharp": false,
+      "protocol_revision": "2024-11-05",
+      "cadence": "unknown",
+      "status": "active",
+      "first_seen": 345,
+      "mcp_registry_name": null,
+      "note": "🟢 SOURCE PASS 345 (BP-0090), at e0a3c1b (2026-12-02, v3.2.1; the card serves 9ccf065, and the one commit between them adds two images under assets/ and nothing else). First surfaced as NEW/MCP on sdk-drift 50831300143. SHAPE: a Godot editor addon (addons/godot_antigravity_mcp) that carries its own MCP server, one Node file with no dependencies (addons/godot_antigravity_mcp/server/godot-antigravity-mcp.mjs), speaking stdio to the client and WebSocket to the editor on 127.0.0.1:6572, with an HTTP fallback on 6571 (:43-44). 49 tools by its own list (:1637-2384), 5 resources, 4 prompts. A token on the editor connection is available and empty by default (addons/godot_antigravity_mcp/core/settings.gd:18). The running game is reached through the debugger's own message channel (addons/godot_antigravity_mcp/runtime/runtime_bridge.gd:19), so the game opens no port, and that node frees itself outside a debug run (:14). Five tools drive an Android device over adb. 🔵 PROTOCOL: `initialize` echoes whatever version the client asks for and names 2024-11-05 only when none is sent (:3394), so `protocol_revision` records the one revision the source itself names, and the echo is not evidence of support for a later one. 🔵 DEBUGGER: breakpoints can be listed, and set or cleared in a session that is already running; the source has no step, continue, stack or variable reading. Not on npm or in the MCP registry on 2026-12-21, though server.json in the tree declares a registry name. `cadence` is unknown: four tags in six days, then nothing since 2026-12-02.",
+      "capability_evidence": {
+        "debugger": "addons/godot_antigravity_mcp/core/debugger_bridge.gd:2 extends EditorDebuggerPlugin, installed by add_debugger_plugin (addons/godot_antigravity_mcp/plugin.gd:137); :102 set_breakpoint calls EditorDebuggerSession.set_breakpoint (:107) on active sessions only, reached from addons/godot_antigravity_mcp/handlers/script_handler.gd:70 script_breakpoints (:78 get_breakpoints, :89 set_breakpoint); :182 reports the breaked signal, read at e0a3c1b",
+        "real_dap_client": "zero hits at e0a3c1b across the tree for 6006, DebugAdapter or setBreakpoints; the control, 6571, hits; the only editor transports are WebSocket 6572 and HTTP 6571",
+        "real_lsp_client": "zero hits at e0a3c1b across the tree for 6005, textDocument or languageserver",
+        "csharp": "zero hits at e0a3c1b in any text file for dotnet, msbuild, roslyn, csproj, CSharp or a .cs extension"
+      },
+      "capability_paths": [
+        "addons/"
+      ],
+      "capability_paths_excluded": [
+        ".gitattributes",
+        ".gitignore",
+        "CHANGELOG.md",
+        "LICENSE",
+        "README.md",
+        "assets/",
+        "llms.txt"
+      ]
     }
   ],
   "surfaced": [
@@ -2143,6 +2185,19 @@
       "ranked_on": "2026-09-21"
     },
     {
+      "key": "ai-osho/burstsmith",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "AI-osho/burstsmith",
+      "npm": "burstsmith",
+      "mcp_registry_name": null,
+      "version": "1.0.1",
+      "last_published": "2026-12-10",
+      "description": "MCP server for BurstSmith: high-quality 2D and 3D effects for Godot 4, made, previewed and built by an AI agent."
+    },
+    {
       "key": "ai-osho/godot-mcp-loop",
       "channels": [
         "npm",
@@ -2155,6 +2210,32 @@
       "version": "0.10.0",
       "last_published": "2026-11-02",
       "description": "MCP server that lets AI agents safely edit, run, observe and test Godot 4 projects."
+    },
+    {
+      "key": "ali-hagha/pixgen",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "Ali-hagha/Pixgen",
+      "npm": "pixgen",
+      "mcp_registry_name": null,
+      "version": "2.1.0",
+      "last_published": "2026-12-20",
+      "description": "MCP server for indexed pixel art: sprites, animations, tilesets, and Godot, Defold and Aseprite exports"
+    },
+    {
+      "key": "arjein/godotty-mcp",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "Arjein/godotty-mcp",
+      "npm": "godotty-mcp",
+      "mcp_registry_name": null,
+      "version": "0.2.0",
+      "last_published": "2026-11-20",
+      "description": "MCP server that lets AI agents edit, run, see and play-test Godot 4 games: screenshots, input, live inspection, undoable editor edits, version-correct docs and structured test results."
     },
     {
       "key": "aureliolo/gdharness",
@@ -2189,6 +2270,19 @@
       "description": "MCP bridge server for godot-loop-mcp."
     },
     {
+      "key": "benfeather/benfeather-skills",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "benfeather/benfeather-skills",
+      "npm": "@benfeather/godot-cli",
+      "mcp_registry_name": null,
+      "version": "0.7.2",
+      "last_published": "2026-12-21",
+      "description": "Runs any Godot 4 project's workflows: setup, checks, tests, scenarios, captures, the editor and its MCP bridge."
+    },
+    {
       "key": "blakebukowsky/godottools",
       "channels": [
         "npm"
@@ -2200,6 +2294,20 @@
       "version": "0.3.1",
       "last_published": "2026-06-07",
       "description": "MCP server that bridges coding agents to the Godot Agent Tools editor plugin."
+    },
+    {
+      "key": "codyklimkofski/godot-mcp",
+      "channels": [
+        "npm",
+        "mcp-registry"
+      ],
+      "first_seen": 345,
+      "repo": "CodyKlimkofski/godot-mcp",
+      "npm": "@codyklim/godot-mcp",
+      "mcp_registry_name": "io.github.CodyKlimkofski/godot-mcp",
+      "version": "0.2.0",
+      "last_published": "2026-12-07",
+      "description": "Zero-setup Godot 4.x MCP server for scene authoring, cached API docs, diagnostics, and deterministic game playtesting."
     },
     {
       "key": "craigsteyn/godot-mcp",
@@ -2257,6 +2365,32 @@
       "forks": 0,
       "forge_pushed_at": "2026-07-01",
       "ranked_on": "2026-09-21"
+    },
+    {
+      "key": "dinwlooc/dsh-plugins",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "Dinwlooc/dsh-plugins",
+      "npm": "@dinwlooc/godot-creator-ui",
+      "mcp_registry_name": null,
+      "version": "1.1.0",
+      "last_published": "2026-12-18",
+      "description": "Godot Creator integration for DeepSeek Harness: editor MCP status UI, project-file tools, script self-check, quick launch and MCP troubleshooting."
+    },
+    {
+      "key": "disafronov/opencode2-godot-bridge",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "disafronov/opencode2-godot-bridge",
+      "npm": "@zimniy/opencode2-godot-bridge",
+      "mcp_registry_name": null,
+      "version": "1.0.1",
+      "last_published": "2026-12-21",
+      "description": "OpenCode plugin that keeps a headless Godot editor and its MCP bridge alive for a Location"
     },
     {
       "key": "elfensky/godot-mcp",
@@ -2640,6 +2774,19 @@
       "ranked_on": "2026-09-21"
     },
     {
+      "key": "kallehiitola/celgrid-mcp",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "kallehiitola/celgrid-mcp",
+      "npm": "celgrid-mcp",
+      "mcp_registry_name": null,
+      "version": "1.0.0",
+      "last_published": "2026-11-25",
+      "description": "Pixel-native AI sprite studio and animation MCP server for Claude Code, Cursor, Codex, and Cline (exact 1:1 indexed grids, zero mixels or alpha halos, lossless Godot 4 / Unity / Phaser 3 / Aseprite packs)."
+    },
+    {
       "key": "keeveeg/godot-mcp",
       "channels": [
         "npm"
@@ -2671,6 +2818,19 @@
       "version": "0.5.0",
       "last_published": "2026-11-02",
       "description": "MCP server and CLI that makes Claude Code, Codex and any coding agent better at Godot 4: offline Godot 4.7 API, project map, headless checks, an AAA GDScript re"
+    },
+    {
+      "key": "laaielichter/godotwright-gameoptimizer",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "laaielichter/godotwright-gameoptimizer",
+      "npm": "godotwright-gameoptimizer",
+      "mcp_registry_name": null,
+      "version": "0.5.3",
+      "last_published": "2026-12-05",
+      "description": "Performance optimizer for Godot 4 games, built for coding agents: MCP server and CLI that audit a project without Godot, predict rendering cost across an open world, apply reversible fixes (world streaming, per-cell instancing, visibility ranges, texture "
     },
     {
       "key": "laaielichter/reverseport",
@@ -2716,6 +2876,19 @@
       "version": "1.3.0",
       "last_published": "2026-10-05",
       "description": "An MCP server for reviewable and verifiable Godot project changes"
+    },
+    {
+      "key": "lorenzo-cambiaghi/akermcp",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "lorenzo-cambiaghi/AkerMCP",
+      "npm": "aker-mcp",
+      "mcp_registry_name": null,
+      "version": "1.9.0",
+      "last_published": "2026-12-05",
+      "description": "MCP server for Unity, Godot 4 & Stride Game Studio — live inspection, Roslyn C# execution, screenshots, automated playtesting & asset generation."
     },
     {
       "key": "meya-ashuripehya/dsh-work-components",
@@ -3007,6 +3180,19 @@
       "ranked_on": "2026-09-21"
     },
     {
+      "key": "npm:@spritecanvas/cli",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": null,
+      "npm": "@spritecanvas/cli",
+      "mcp_registry_name": null,
+      "version": "0.1.1",
+      "last_published": "2026-12-20",
+      "description": "Zero-dependency CLI and local stdio MCP server for SpriteCanvas (Godot 4, Unity, Phaser 3, PixiJS 8)."
+    },
+    {
       "key": "npm:@srdarkx/godot-mcp",
       "channels": [
         "npm"
@@ -3082,6 +3268,19 @@
       "ranked_on": "2026-09-21"
     },
     {
+      "key": "npm:gfxmint",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": null,
+      "npm": "gfxmint",
+      "mcp_registry_name": null,
+      "version": "0.1.0",
+      "last_published": "2026-12-21",
+      "description": "CC0 game graphics library CLI + local MCP server for icons, 9-slice UI kits, VFX masks, PBR textures, 3D GLB props, Unity/Godot import manifests, and Roblox Open Cloud upload."
+    },
+    {
       "key": "npm:godot-catalyst",
       "channels": [
         "npm"
@@ -3134,6 +3333,19 @@
       "version": "2.0.2",
       "last_published": "2026-11-10",
       "description": "MCP server for Hydrilla: generate 3D models and send them into Blender, Unity, Unreal, Godot, Maya or 3ds Max."
+    },
+    {
+      "key": "npm:spriterig-mcp",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": null,
+      "npm": "spriterig-mcp",
+      "mcp_registry_name": null,
+      "version": "0.1.3",
+      "last_published": "2026-12-05",
+      "description": "SpriteRig for AI coding assistants (Claude Code, Codex, Antigravity, Cursor, Claude Desktop): list your characters and sprite sheets and add them to a Godot project."
     },
     {
       "key": "npm:vberai-godot-mcp",
@@ -3282,6 +3494,19 @@
       "forks": 1,
       "forge_pushed_at": "2026-09-21",
       "ranked_on": "2026-09-21"
+    },
+    {
+      "key": "sezginkipel/clayform",
+      "channels": [
+        "npm"
+      ],
+      "first_seen": 345,
+      "repo": "sezginkipel/clayform",
+      "npm": "@s1444/clayform",
+      "mcp_registry_name": null,
+      "version": "0.23.0",
+      "last_published": "2026-12-19",
+      "description": "The 3D engine & 50-tool MCP server built for AI coding agents: Autopilot Director, Modular Dungeons & Worlds + NavMesh, Character Wardrobe Kitbasher, Geometry Nodes, Mesh Doctor (.glb/.usdz/.stl/.3mf), Procedural Audio SFX, and Godot/Unity/Web 3D."
     },
     {
       "key": "shin2344234/godot-mcp",

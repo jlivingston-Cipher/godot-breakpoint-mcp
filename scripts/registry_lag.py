@@ -509,9 +509,9 @@ UPSTREAM_DEFERRED: "dict[str, dict]" = {
         # sessions inside.
         DEFER_SEEN: {
             "@modelcontextprotocol/sdk": "1.32",
-            "@modelcontextprotocol/core": "2.4",
-            "@modelcontextprotocol/server": "2.4",
-            "@modelcontextprotocol/client": "2.4",
+            "@modelcontextprotocol/core": "2.6",
+            "@modelcontextprotocol/server": "2.6",
+            "@modelcontextprotocol/client": "2.6",
             "@modelcontextprotocol/node": "2.1",
             "@modelcontextprotocol/express": "2.0",
             "@modelcontextprotocol/hono": "2.0",
@@ -523,7 +523,7 @@ UPSTREAM_DEFERRED: "dict[str, dict]" = {
             # returns nothing in either, exactly as in `hono`. The deferral is unchanged
             # for the third time today, and the value of writing that down is that the
             # NEXT sibling gets read rather than assumed.
-            "@modelcontextprotocol/codemod": "2.4",
+            "@modelcontextprotocol/codemod": "2.6",
             "@modelcontextprotocol/fastify": "2.0",
             # 🆕 325 — READ, NOT BUMPED, a fourth time; the minor releases of 2026-09-28
             # reddened this row and the argument was re-derived before `seen` moved.
@@ -582,23 +582,44 @@ UPSTREAM_DEFERRED: "dict[str, dict]" = {
             # line moves (for `ext-tasks`, `0.2 -> 0.3`: `major_line`), or when a package
             # joins or leaves. These coordinates stay what they were: the ones the
             # argument was MADE against by a person. Move them when a person re-argues it.
+            #
+            # 🆕 345 (BP-0090) — 🔴 AND THE ARGUMENT MOVED. RE-ARGUED, NOT BUMPED. sdk-drift
+            # 50831300143 (2026-12-21) went red on `InMemoryTaskStore` in server 2.6.0, and
+            # the name is not a coincidence: 2.6.0 (2026-12-17) ships a server-side Tasks
+            # implementation at `@modelcontextprotocol/server/ext/tasks` (`TasksExtension`,
+            # a `TaskStore` interface, `InMemoryTaskStore`). 280's *ONE with no v2 home* is
+            # no longer true, so that symbol leaves `blocked_by` below.
+            #
+            # 🔵 WHAT IT IS, PROVEN AGAINST A LIVE SERVER AND NOT READ OFF THE CHANGELOG.
+            # One stdio server on 2.6.0, one tool that answers with a task. A client that
+            # negotiated 2026-07-28 and declared the extension got a handle, polled it to
+            # its result, and a `tasks/cancel` aborted the worker's own signal, which is
+            # what `GodotTaskStore` adds to v1 by hand. An sdk 1.32.3 client got -32601 on
+            # all four `tasks/*` methods and an error result from the tool, unless the tool
+            # carried its own synchronous path. So the class shares v1's name and not its
+            # contract: v1's store is createTask / storeTaskResult / updateTaskStatus /
+            # listTasks, this one is create / get / update / cancel. The three symbols left
+            # in `blocked_by` are v1's 2025-11-25 task surface, in none of the ten packages
+            # but the sdk, whose counts are 14/10/8/8 as they have always been.
         },
         DEFER_ALSO: ("@modelcontextprotocol/ext-tasks",),
-        DEFER_BLOCKED: ("InMemoryTaskStore", "isTerminal", "ExperimentalMcpServerTasks",
+        DEFER_BLOCKED: ("isTerminal", "ExperimentalMcpServerTasks",
                         "assertToolsCallTaskCapability"),
         DEFER_WHY:
             "280 §1 measured the whole migration: 115 import statements over 70 files, "
-            "112 of them rename-only, and ONE with no v2 home — `sdk/experimental/"
-            "tasks`. v2 kept the PROTOCOL (all four task RPCs, byte-identical method "
-            "names, in `core`) and dropped the SERVER-SIDE implementation behind it. "
-            "Migrating means either vendoring ~600 lines of machinery upstream "
-            "deliberately deleted and still calls experimental, or withdrawing a "
-            "capability this server advertises in `initialize` and declares on all 289 "
-            "tools — a MAJOR, one session after 1.82.0 measured what a MAJOR cut as a "
-            "MINOR costs a caller. And it buys nothing on the wire today: v2's "
-            "`LATEST_PROTOCOL_VERSION` is `2025-11-25`, the same as v1's, so no client "
-            "could tell the two apart. Held at 281 by his decision, against this "
-            "measurement.",
+            "112 of them rename-only, and one, `sdk/experimental/tasks`, with no v2 home. "
+            "Since server 2.6.0 (2026-12-17) it has half of one: `server/ext/tasks` runs a "
+            "tool call as a task, on protocol 2026-07-28 only and for clients that declare "
+            "the extension. On 2025-11-25 version 2 still serves no tasks at all, so a tool "
+            "that runs as one needs a synchronous path written here, where v1 supplies it. "
+            "Upstream marks the module experimental and free to change in a minor. "
+            "The wire reason has gone too: `LATEST_PROTOCOL_VERSION` is still `2025-11-25` "
+            "in both majors, but Claude Code asks stdio servers for 2026-07-28 by default "
+            "since 2.1.292 and runs their tasks since 2.1.319. This server declines that "
+            "question and connects on 2025-11-25 with every tool, so nothing is broken by "
+            "waiting. What holds the row now is a schedule and not a missing symbol: the "
+            "move is the core of the next major, ruled on 2026-09-30, and it breaks the "
+            "task capability this server advertises in `initialize`.",
     },
 }
 
